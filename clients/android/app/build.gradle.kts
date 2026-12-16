@@ -15,6 +15,7 @@ val generated = layout.buildDirectory.dir("generated/park")
 val runtimeAssets = layout.buildDirectory.dir("generated/sourceAssets")
 val secureStorage = layout.buildDirectory.dir("generated/secureStorage")
 val targets = providers.gradleProperty("parkAbis").orElse("armeabi-v7a,arm64-v8a,x86_64")
+val universal = providers.gradleProperty("r3Universal").orNull == "true"
 val abis = targets.get().split(',')
 val releaseCodes = mapOf("armeabi-v7a" to 1, "arm64-v8a" to 2, "x86_64" to 4)
 require(abis.isNotEmpty() && abis.distinct() == abis && abis.all(releaseCodes::containsKey))
@@ -35,10 +36,10 @@ android {
         targetSdk = 36
         versionCode = packageVersion[2].toInt()
         versionName = packageVersion[1] + "+r3.6.0"
-        if (abis.size == 1) ndk { abiFilters += abis }
+        if (universal || abis.size == 1) ndk { abiFilters += abis }
     }
     splits.abi {
-        isEnable = abis.size > 1
+        isEnable = !universal && abis.size > 1
         reset()
         include(*abis.toTypedArray())
         isUniversalApk = false
@@ -73,7 +74,7 @@ android {
 androidComponents.onVariants(androidComponents.selector().withBuildType("release")) { variant ->
     variant.outputs.forEach { output ->
         val abi = output.filters.singleOrNull { it.filterType == FilterConfiguration.FilterType.ABI }
-            ?.identifier ?: abis.single()
+            ?.identifier ?: if (universal) "arm64-v8a" else abis.single()
         output.versionCode.set(releaseCodes.getValue(abi) * 1000 + packageVersion[2].toInt())
     }
 }
