@@ -1,0 +1,68 @@
+name: R3 local packages
+on:
+  push:
+    branches: ['package/r3-6-0']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/setup-dotnet@v4
+        with: {dotnet-version: '10.0.x'}
+      - name: Check and build x64
+        shell: pwsh
+        run: |
+          ./tools/check.ps1
+          if (-not (Test-Path (Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'))) {
+            choco install innosetup --no-progress -y
+            if ($LASTEXITCODE) {exit $LASTEXITCODE}
+          }
+          node clients/windows/scripts/package-release.mjs package x64
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r3-native
+          path: build/windows-core/park_ffi.*
+          if-no-files-found: ignore
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r3-windows
+          path: test/distribution/*
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: clients/web/.nvmrc
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '9.3.1'}
+      - name: Build unsigned arm64 APK
+        run: |
+          rustup target add aarch64-linux-android
+          sdk="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
+          "$sdk" 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+          npm install --global pnpm@10.33.2
+          pnpm --dir clients/web install --frozen-lockfile
+          gradle -p clients/android :app:assembleRelease -PparkAbis=arm64-v8a --max-workers=2 --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r3-android
+          path: clients/android/app/build/outputs/apk/release/*.apk
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2

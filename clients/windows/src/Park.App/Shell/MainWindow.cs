@@ -145,7 +145,7 @@ public sealed class MainWindow : Window
     public MainWindow(WorkItem? standaloneWork = null)
     {
         _standaloneWork = standaloneWork;
-        Title = "HentaiPark";
+        Title = "HentaiPark R3.6.0";
 
         _systemTheme = Microsoft.UI.System.ThemeSettings.CreateForWindowId(AppWindow.Id);
         ParkTheme.HighContrast = _systemTheme.HighContrast;
@@ -484,7 +484,7 @@ public sealed class MainWindow : Window
         });
         var brandTitle = new TextBlock
         {
-            Text = "HentaiPark",
+            Text = "HentaiPark R3.6.0",
             FontFamily = ParkTheme.SerifFont,
             FontSize = 15,
             FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,

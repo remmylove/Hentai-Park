@@ -38,7 +38,7 @@ public static class AppPaths
                 return Path.Combine(AppContext.BaseDirectory, "data");
             }
             var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            return Path.Combine(localAppData, "HentaiPark");
+            return Path.Combine(localAppData, "HentaiPark-R3");
         }
     }
 

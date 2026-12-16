@@ -30,11 +30,11 @@ android {
     compileSdk = 36
     ndkVersion = "28.2.13676358"
     defaultConfig {
-        applicationId = "com.hentaipark.hentai_park"
+        applicationId = "com.hentaipark.hentai_park.r3"
         minSdk = 24
         targetSdk = 36
         versionCode = packageVersion[2].toInt()
-        versionName = packageVersion[1]
+        versionName = packageVersion[1] + "+r3.6.0"
         if (abis.size == 1) ndk { abiFilters += abis }
     }
     splits.abi {
