@@ -48,6 +48,8 @@ Al iniciar sesión manualmente en PicACG (哔咔漫画), la aplicación conserva
 
 Rule34Video muestra primero los vídeos mejor valorados. También puedes ver los más recientes, los más populares o explorar por categoría.
 
+CamwhoresBay incluye novedades, más vistos, mejor valorados, categorías, etiquetas y listas. Los rankings abarcan hoy, esta semana, este mes o todo el historial.
+
 xHamster y las grabaciones de KoreanBJ.club usan primero el reproductor nativo. Para formatos exclusivos del sitio, la aplicación abre la página de reproducción. La reproducción web no permite descargas en la aplicación.
 
 Juegos Shuishi ofrece recomendaciones, actualizaciones de recursos, filtros por etiquetas y búsqueda de juegos. Los recursos abren la página de descarga original, donde el usuario completa el reto matemático y Turnstile (si está activado). La aplicación no obtiene ni guarda URL temporales de archivos.
