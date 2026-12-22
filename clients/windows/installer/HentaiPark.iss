@@ -18,17 +18,17 @@
 #endif
 
 [Setup]
-AppId={{8E74A2B1-5C19-4F3A-9D82-6B01E4C92710}
-AppName=HentaiPark
+AppId={{B0FDB225-4679-4738-9A9C-3A5F59A35027}
+AppName=HentaiPark R3
 AppVersion={#AppVersion}
-AppVerName=HentaiPark v{#AppVersion}
+AppVerName=HentaiPark R3.6.1 (local build) v{#AppVersion}
 AppPublisher=HentaiPark Contributors
 AppPublisherURL=https://github.com/twobirdsfly/Hentai-Park
 AppSupportURL=https://github.com/twobirdsfly/Hentai-Park/issues
-DefaultDirName={autopf}\HentaiPark
-DefaultGroupName=HentaiPark
+DefaultDirName={localappdata}\Programs\HentaiPark-R3
+DefaultGroupName=HentaiPark R3
 PrivilegesRequired=lowest
-PrivilegesRequiredOverridesAllowed=dialog
+MinVersion=10.0.19041
 OutputDir={#OutputDir}
 OutputBaseFilename={#OutputBaseFilename}
 LicenseFile={#SourceDir}\assets\LICENSE
@@ -56,8 +56,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\HentaiPark"; Filename: "{app}\HentaiPark.exe"
-Name: "{autodesktop}\HentaiPark"; Filename: "{app}\HentaiPark.exe"; Tasks: desktopicon
+Name: "{group}\HentaiPark R3"; Filename: "{app}\HentaiPark.exe"
+Name: "{autodesktop}\HentaiPark R3"; Filename: "{app}\HentaiPark.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\HentaiPark.exe"; Description: "{cm:LaunchProgram,HentaiPark}"; Flags: nowait postinstall skipifsilent
