@@ -71,7 +71,7 @@ Android、Apple 通过共享核心按调用创建和关闭 QuickJS 实例，所�
 
 - 原生站点和媒体请求逐条筛选系统 DNS 应答，保留可用记录，拒绝回环、私网和保留地址。IPv4 映射 IPv6 按内嵌 IPv4 检查。未使用显式代理时，HTTPS 域名的系统 DNS 应答兼容本地 TUN 的 Fake-IP 段 `198.18.0.0/15`、`2001:2::/48`、`fdfe:dcba:9876::/48`。直接 IP、插件指定地址及备用 DNS 结果不享受该例外。
 - Android、Apple、Linux 和 Windows 不提供应用内代理配置。共享网络层在每次请求、重定向和新媒体分段前按目标来源查询平台代理与绕过规则，连接池按实际代理地址或直连隔离。Android 使用系统 ProxySelector，Apple 使用 CFNetwork，Linux 使用 GIO，Windows 使用 .NET 默认代理。传给解析器的来源只含协议、主机和端口，不含路径、查询参数或凭据。原生传输取系统返回的首选线路，支持直连和 HTTP CONNECT，代理 URL 为 HTTPS 时还会校验代理的 TLS 证书。无法解析或不支持的代理类型会使请求失败。回环播放和本地模型直连，浏览器组件使用各自的系统网络栈。Web 服务端仍按[部署设置](../clients/web/DEPLOYMENT.md)使用 `WEB_HTTP_PROXY`。
-- 使用 HTTP 或 HTTPS 代理时，对于未指定固定 IP 的域名目标，原生客户端先校验主机名（拒绝回环、私网 IP 字面量及 `.localhost`/`.local`/`.internal`/`.home.arpa`/`.onion`），再直接将域名和端口交给代理建立隧道，以便域名规则匹配并避免本地 DNS 污染或 Fake-IP 阻断代理连接。TLS 仍保留原域名的 SNI 和证书校验。Windows 客户端统一跟随系统代理和绕过规则，托管站点请求通过代理时使用已校验的 IP 建立隧道，详见 [Windows 网络规则](windows/DEVELOPMENT.md#运行机制与安全边界)。
+- 使用 HTTP 或 HTTPS 代理时，对于未指定固定 IP 的域名目标，原生客户端先校验主机名（拒绝回环、私网 IP 字面量及 `.localhost`/`.local`/`.internal`/`.home.arpa`/`.onion`），再直接将域名和端口交给代理建立隧道，以便域名规则匹配并避免本地 DNS 污染或 Fake-IP 阻断代理连接。TLS 仍保留原域名的 SNI 和证书校验。Windows 客户端统一跟随系统代理和绕过规则，内置站点的 HTTPS 443 请求可向回环 IP 上的系统代理提交域名，其他代理请求仍使用已校验的 IP 建立隧道，详见 [Windows 网络规则](windows/DEVELOPMENT.md#运行机制与安全边界)。
 - Android 和 Windows 的网络设置提供“备用 DNS”。Android 在没有本机偏好时默认开启，保留用户明确关闭的设置。Windows 默认关闭。该设置仅保存在本机。打开后，原生站点、图片和媒体的 HTTPS 443 域名在无法解析，或只解析到回环、未指定地址、显式代理不能使用的 Fake-IP 时，可以向 Google Public DNS（`dns.google`，`8.8.8.8`）发送 HTTPS A 记录查询。查询遵循客户端的代理策略，不携带原请求的路径、参数、Cookie 或认证头，禁止重定向，最多等待 5 秒，响应上限 16 KiB。备用解析只接受对应域名或其别名的公网 IPv4。已有可用记录、指定连接地址、私网拒绝、TLS 或 HTTP 错误不触发备用解析。浏览器仍使用自身的解析与代理机制。Windows 已打开的原生播放或下载任务沿用创建时的备用 DNS 开关。
 - 普通聚合搜索和换源迁移排除资料与独立榜单插件；资料聚合搜索只使用资料插件的普通搜索能力，保留其分页、筛选及进入资料详情的语义。
 

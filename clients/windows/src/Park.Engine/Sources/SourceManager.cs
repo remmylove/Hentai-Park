@@ -134,6 +134,7 @@ public sealed partial class SourceManager
                 manifest = SourceManifest.FromJson(JsonNode.Parse(bundled.GetRawText())!.AsObject());
                 // 构建时已对同一运行时和脚本执行过 Park.manifest，首次加载封面无需再次创建 WebView2。
                 _probeManifests[key] = (sha, manifest);
+                SiteConnection.RegisterBundledHosts(manifest);
             }
             else if (cachedManifests[cacheKey] is JsonObject hitObj)
             {

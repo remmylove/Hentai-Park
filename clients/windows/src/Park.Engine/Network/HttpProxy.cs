@@ -10,7 +10,7 @@ public sealed class HttpProxy : Park.Native.Bindings.SystemProxyResolver
     public static HttpProxy Instance { get; } = new();
     private HttpProxy() { }
 
-    // Keep CONNECT under SiteConnection's control so the origin is still IP-validated.
+    // SiteConnection selects the tunnel target after applying the per-origin proxy rules.
     internal static Uri? SystemProxy(Uri destination)
     {
         var system = HttpClient.DefaultProxy;
@@ -30,7 +30,7 @@ public sealed class HttpProxy : Park.Native.Bindings.SystemProxyResolver
         catch (Exception) { return null; }
     }
 
-    internal static async Task<Stream> TunnelAsync(Uri address, IPEndPoint target, CancellationToken ct)
+    internal static async Task<Stream> TunnelAsync(Uri address, string target, CancellationToken ct)
     {
         var socket = new Socket(SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
         Stream? stream = null;

@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Net;
 using System.Net.Sockets;
 using System.Text.Json;
@@ -7,6 +8,25 @@ namespace Park.Engine.Network;
 
 internal static class SiteConnection
 {
+    // Only the bundled, hash-checked manifests may register trusted origins.
+    // Redirects, fetched pages and third-party plugins cannot add new domains.
+    private static readonly ConcurrentDictionary<string, byte> BundledHosts = new(StringComparer.OrdinalIgnoreCase);
+
+    internal static void RegisterBundledHosts(SourceManifest manifest)
+    {
+        foreach (var domain in manifest.Domains)
+            BundledHosts.TryAdd(domain, 0);
+        if (Uri.TryCreate(manifest.Homepage, UriKind.Absolute, out var home) && home.Scheme == "https")
+            BundledHosts.TryAdd(home.IdnHost, 0);
+    }
+
+    internal static bool UseProxyDns(Uri? proxy, Uri destination) =>
+        proxy != null && IPAddress.TryParse(proxy.IdnHost, out var ip) && IPAddress.IsLoopback(ip) &&
+        destination.Scheme == "https" && destination.Port == 443 &&
+        destination.HostNameType == UriHostNameType.Dns &&
+        PublicAddressValidator.IsRemoteDomain(destination.IdnHost) &&
+        PublicAddressValidator.HostInDomains(destination.IdnHost, BundledHosts.Keys);
+
     internal static async ValueTask<Stream> OpenAsync(SocketsHttpConnectionContext context,
         IPAddress? pinned, bool fallback, Uri? proxy, CancellationToken ct)
     {
@@ -17,11 +37,19 @@ internal static class SiteConnection
         if (pinned != null)
             return await ConnectAsync([pinned], port, proxy, ct).ConfigureAwait(false);
 
+        // A loopback rule-based proxy needs the original hostname. A local DNS
+        // answer can be public yet unrelated to the origin, breaking TLS by IP.
+        var proxyDns = UseProxyDns(proxy, destination);
+        if (proxyDns && BundledHosts.ContainsKey(destination.IdnHost))
+            return await HttpProxy.TunnelAsync(proxy!, destination.IdnHost + ":443", ct).ConfigureAwait(false);
+
+        // Subdomains are not fixed at build time. Keep local address validation
+        // for those, including rejection of private and reserved DNS results.
         IPAddress[] addresses;
         try
         {
             addresses = await PublicAddressValidator.ResolveValidatedAddressesAsync(
-                host, https && proxy == null, ct).ConfigureAwait(false);
+                host, https && (proxy == null || proxyDns), ct).ConfigureAwait(false);
         }
         catch (SourceError ex) when (fallback && https && port == 443 &&
             ex.Diagnostics.GetValueOrDefault("reason") == "DNS" && PublicAddressValidator.IsRemoteDomain(host))
@@ -29,6 +57,8 @@ internal static class SiteConnection
             addresses = await ResolveFallbackAsync(host.TrimEnd('.'), ct).ConfigureAwait(false);
             if (addresses.Length == 0) throw;
         }
+        if (proxyDns)
+            return await HttpProxy.TunnelAsync(proxy!, destination.IdnHost + ":443", ct).ConfigureAwait(false);
         return await ConnectAsync(addresses, port, proxy, ct).ConfigureAwait(false);
     }
 
@@ -55,7 +85,7 @@ internal static class SiteConnection
         {
             try
             {
-                return await HttpProxy.TunnelAsync(proxy, new IPEndPoint(addresses[i], port), ct).ConfigureAwait(false);
+                return await HttpProxy.TunnelAsync(proxy, new IPEndPoint(addresses[i], port).ToString(), ct).ConfigureAwait(false);
             }
             catch (IOException) when (i + 1 < addresses.Length && !ct.IsCancellationRequested) { }
         }
