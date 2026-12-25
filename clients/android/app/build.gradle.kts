@@ -35,7 +35,9 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = packageVersion[2].toInt()
-        versionName = packageVersion[1] + "+r3.6.1"
+        // Native plugin compatibility requires exactly three numeric components.
+        // Keep R3 branding in the application ID and distribution filename.
+        versionName = packageVersion[1]
         if (universal || abis.size == 1) ndk { abiFilters += abis }
     }
     splits.abi {
@@ -76,7 +78,8 @@ androidComponents.onVariants(androidComponents.selector().withBuildType("release
     variant.outputs.forEach { output ->
         val abi = output.filters.singleOrNull { it.filterType == FilterConfiguration.FilterType.ABI }
             ?.identifier ?: if (universal) "arm64-v8a" else abis.single()
-        output.versionCode.set(releaseCodes.getValue(abi) * 1000 + packageVersion[2].toInt())
+        // Reserve one R3 revision for the 2099 catalog fix, including future upgrades.
+        output.versionCode.set(releaseCodes.getValue(abi) * 1000 + packageVersion[2].toInt() + 1)
     }
 }
 val ndkDir = androidComponents.sdkComponents.ndkDirectory
