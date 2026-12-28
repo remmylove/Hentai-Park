@@ -9,7 +9,7 @@ Park.register({
     "ru": {"成人视频播放数据解析失败": "Не удалось разобрать данные воспроизведения видео для взрослых", "综合成人视频，支持推荐、搜索和多清晰度播放": "Видео для взрослых с рекомендациями, поиском и выбором качества"},
     "ar": {"成人视频播放数据解析失败": "تعذر تحليل بيانات تشغيل الفيديو للبالغين", "综合成人视频，支持推荐、搜索和多清晰度播放": "فيديوهات للبالغين مع توصيات وبحث وخيارات جودة متعددة"},
   },
-  key: 'pornhub', name: 'Pornhub', version: '0.0.17', minAppVersion: '0.13.6', type: 'video', category: 'adult',
+  key: 'pornhub', name: 'Pornhub', version: '0.0.19', minAppVersion: '0.13.6', type: 'video', category: 'adult',
   color: '#FF9900', description: '综合成人视频，支持推荐、搜索和多清晰度播放',
   homepage: 'https://www.pornhub.com', domains: ['pornhub.com'], language: 'en',
   network: {mode: 'auto', origin: 'https://www.pornhub.com', vpnHint: true},
@@ -25,7 +25,7 @@ Park.register({
       {key: 'period', label: '周期', default: 'a', values: [
         {value:'a', label:'全部'}, {value:'t', label:'今天'}, {value:'w', label:'本周'}, {value:'m', label:'本月'}, {value:'y', label:'本年'}]}]},
     {key:'latest', label:'最新'},
-    {key: 'categories', label: '分类', options: [{key: 'category', label: '分类', type: 'select', default: '', dynamic: true, values: []}]},
+    {key: 'categories', label: '分类', directory: {option: 'category', mode: 'page'}, options: [{key: 'category', label: '分类', type: 'select', default: '', dynamic: true, values: []}]},
   ], searchHint: '搜索作品名或标签',
   settings: [{key: 'quality', type: 'select', label: '默认清晰度', default: '1080', options: [
     {value: '1080', label: '1080P'}, {value: '720', label: '720P'}, {value: '480', label: '480P'}, {value: '240', label: '240P'}]}],
@@ -148,6 +148,12 @@ Park.register({
       if (!internal) throw Park.error('PARSE', '评论数据无效');
       const response = this.http.ensureOk(await this.http.get(this.BASE + '/comment/show', {params: {id: internal, popular: sort === 'popular' ? 1 : 0, what: 'video', page: 1}, headers: {Referer: url}}));
       area = Park.html.parse(response.body).querySelector('#commentsWrapper');
+      // 移动页的零计数在详情标签上，接口只返回空容器和表单。
+      const tab = detail.doc.querySelector('a.loadComments[href="#comments"]');
+      if (area && /\(\s*0\s*\)$/.test(Park.html.text(tab)) &&
+          !area.querySelector('.commentBlock, .commentMessage')) {
+        return {items: [], page, hasNext: false, sorts};
+      }
     }
     if (!area) throw Park.error('PARSE', '评论数据无效');
     const items = [], seen = new Set();

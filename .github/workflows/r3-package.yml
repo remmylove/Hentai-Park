@@ -1,7 +1,7 @@
 name: R3 local packages
 on:
   push:
-    branches: ['package/r3-6-1']
+    branches: ['package/r3-6-2']
 permissions:
   contents: read
 jobs:

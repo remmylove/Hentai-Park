@@ -37,6 +37,14 @@ internal static class SiteConnection
         if (pinned != null)
             return await ConnectAsync([pinned], port, proxy, ct).ConfigureAwait(false);
 
+        if (HttpProxy.CustomDoh && https && port == 443 && PublicAddressValidator.IsRemoteDomain(host))
+        {
+            var records = await Task.Run(() => Park.Native.Bindings.ParkFfiMethods.ResolveSiteDoh(
+                host, HttpProxy.Instance, Park.Native.WindowsTrust.Roots()), ct).WaitAsync(ct).ConfigureAwait(false);
+            var validated = PublicAddressValidator.FilterAddresses(host, records.Select(ip => IPAddress.Parse(ip)).ToArray(), false);
+            return await ConnectAsync(validated, port, proxy, ct).ConfigureAwait(false);
+        }
+
         // A loopback rule-based proxy needs the original hostname. A local DNS
         // answer can be public yet unrelated to the origin, breaking TLS by IP.
         var proxyDns = UseProxyDns(proxy, destination);

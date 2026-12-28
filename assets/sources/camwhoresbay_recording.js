@@ -16,13 +16,13 @@ function checked(value = '') {
 }
 Park.register({
   i18n: {
-    'zh-Hant': {'CamwhoresBay 亞洲錄播': 'CamwhoresBay 亞洲錄播', '韓國': '韓國', '日本': '日本', '中國': '中國', '錄播請求失敗': '錄播請求失敗', '錄播資料無效': '錄播資料無效', '錄播不存在': '錄播不存在', '錄播暫不可用': '錄播暫不可用'},
-    ja: {'CamwhoresBay 亚洲录播': 'CamwhoresBay アジア録画', '韩国': '韓国', '日本': '日本', '中国': '中国', '录播请求失败': '録画の取得に失敗しました', '录播数据无效': '録画データが無効です', '录播不存在': '録画が見つかりません', '录播暂不可用': '録画は現在利用できません'},
-    ko: {'CamwhoresBay 亚洲录播': 'CamwhoresBay 아시아 녹화', '韩国': '한국', '日本': '일본', '中国': '중국', '录播请求失败': '녹화 요청에 실패했습니다', '录播数据无效': '녹화 데이터가 올바르지 않습니다', '录播不存在': '녹화를 찾을 수 없습니다', '录播暂不可用': '현재 녹화를 사용할 수 없습니다'},
-    en: {'CamwhoresBay 亚洲录播': 'CamwhoresBay Asian Recordings', '韩国': 'Korea', '日本': 'Japan', '中国': 'China', '录播请求失败': 'Recording request failed', '录播数据无效': 'Invalid recording data', '录播不存在': 'Recording not found', '录播暂不可用': 'Recording is currently unavailable'},
-    es: {'CamwhoresBay 亚洲录播': 'Grabaciones asiáticas de CamwhoresBay', '韩国': 'Corea', '日本': 'Japón', '中国': 'China', '录播请求失败': 'Error al solicitar la grabación', '录播数据无效': 'Datos de grabación no válidos', '录播不存在': 'Grabación no encontrada', '录播暂不可用': 'Grabación no disponible'},
-    ru: {'CamwhoresBay 亚洲录播': 'Азиатские записи CamwhoresBay', '韩国': 'Корея', '日本': 'Япония', '中国': 'Китай', '录播请求失败': 'Ошибка запроса записи', '录播数据无效': 'Некорректные данные записи', '录播不存在': 'Запись не найдена', '录播暂不可用': 'Запись сейчас недоступна'},
-    ar: {'CamwhoresBay 亚洲录播': 'تسجيلات CamwhoresBay الآسيوية', '韩国': 'كوريا', '日本': 'اليابان', '中国': 'الصين', '录播请求失败': 'فشل طلب التسجيل', '录播数据无效': 'بيانات التسجيل غير صالحة', '录播不存在': 'التسجيل غير موجود', '录播暂不可用': 'التسجيل غير متاح حالياً'},
+    'zh-Hant': {"分类范围": "分類範圍", "视频数量": "影片數量", 'CamwhoresBay 亚洲录播': 'CamwhoresBay 亞洲錄播', '韩国': '韓國', '日本': '日本', '中国': '中國', '录播请求失败': '錄播請求失敗', '录播数据无效': '錄播資料無效', '录播不存在': '錄播不存在', '录播暂不可用': '錄播暫不可用'},
+    ja: {"分类范围": "タグの範囲", "视频数量": "動画数", 'CamwhoresBay 亚洲录播': 'CamwhoresBay アジア録画', '韩国': '韓国', '日本': '日本', '中国': '中国', '录播请求失败': '録画の取得に失敗しました', '录播数据无效': '録画データが無効です', '录播不存在': '録画が見つかりません', '录播暂不可用': '録画は現在利用できません'},
+    ko: {"分类范围": "태그 범위", "视频数量": "동영상 수", 'CamwhoresBay 亚洲录播': 'CamwhoresBay 아시아 녹화', '韩国': '한국', '日本': '일본', '中国': '중국', '录播请求失败': '녹화 요청에 실패했습니다', '录播数据无效': '녹화 데이터가 올바르지 않습니다', '录播不存在': '녹화를 찾을 수 없습니다', '录播暂不可用': '현재 녹화를 사용할 수 없습니다'},
+    en: {"分类范围": "Tag range", "视频数量": "Video count", 'CamwhoresBay 亚洲录播': 'CamwhoresBay Asian Recordings', '韩国': 'Korea', '日本': 'Japan', '中国': 'China', '录播请求失败': 'Recording request failed', '录播数据无效': 'Invalid recording data', '录播不存在': 'Recording not found', '录播暂不可用': 'Recording is currently unavailable'},
+    es: {"分类范围": "Rango de etiquetas", "视频数量": "Número de vídeos", 'CamwhoresBay 亚洲录播': 'Grabaciones asiáticas de CamwhoresBay', '韩国': 'Corea', '日本': 'Japón', '中国': 'China', '录播请求失败': 'Error al solicitar la grabación', '录播数据无效': 'Datos de grabación no válidos', '录播不存在': 'Grabación no encontrada', '录播暂不可用': 'Grabación no disponible'},
+    ru: {"分类范围": "Диапазон тегов", "视频数量": "Число видео", 'CamwhoresBay 亚洲录播': 'Азиатские записи CamwhoresBay', '韩国': 'Корея', '日本': 'Япония', '中国': 'Китай', '录播请求失败': 'Ошибка запроса записи', '录播数据无效': 'Некорректные данные записи', '录播不存在': 'Запись не найдена', '录播暂不可用': 'Запись сейчас недоступна'},
+    ar: {"分类范围": "نطاق الوسوم", "视频数量": "عدد الفيديوهات", 'CamwhoresBay 亚洲录播': 'تسجيلات CamwhoresBay الآسيوية', '韩国': 'كوريا', '日本': 'اليابان', '中国': 'الصين', '录播请求失败': 'فشل طلب التسجيل', '录播数据无效': 'بيانات التسجيل غير صالحة', '录播不存在': 'التسجيل غير موجود', '录播暂不可用': 'التسجيل غير متاح حالياً'},
   },
   key: 'camwhoresbay_recording', name: 'CamwhoresBay 亚洲录播', version: '0.0.7', minAppVersion: '0.13.6', type: 'video', category: 'recording',
   color: '#c93443', description: '韩国、日本与中国主播录播，支持搜索和 MP4 播放', language: 'en',
@@ -37,7 +37,7 @@ Park.register({
     {key: 'latest', label: '最新'},
     {key: 'popular', label: '最多观看', options: [period]},
     {key: 'rating', label: '评分', options: [period]},
-    {key: 'categories', label: '分类', options: [select('分类'), sort]},
+    {key: 'categories', label: '分类', directory: {option: 'entry', mode: 'page'}, options: [select('分类'), sort]},
     {key: 'tags', label: '标签', options: [
       {key: 'range', label: '分类范围', default: '0', dynamic: true, values: []},
       {...select('标签'), dependsOn: ['range']}, sort]},
@@ -165,7 +165,7 @@ Park.register({
     const params = new URLSearchParams({mode: 'async', function: 'get_block', block_id: block,
       ...(keyword ? {q: keyword, category_ids: '', from_videos: from, from_albums: from} : {from}), sort_by: by});
     const plain = page === 1 && (keyword ? !by : ['post_date','video_viewed','rating','added2fav_date'].includes(by) &&
-      (!/^\/(categories|tags)\//.test(path) || by === 'post_date'));
+      !/^\/(categories|tags)\//.test(path));
     const doc = this.document(await this.text(path + (plain ? '' : '?' + params.toString())));
     const root = doc.querySelector('#' + block + '_items') || doc.querySelector('#' + block);
     const items = [...(root?.querySelectorAll('a.thumb[href*="/videos/"]') || [])].map(a => this.card(a)).filter(Boolean);

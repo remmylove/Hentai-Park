@@ -21,7 +21,7 @@
 AppId={{B0FDB225-4679-4738-9A9C-3A5F59A35027}
 AppName=HentaiPark R3
 AppVersion={#AppVersion}
-AppVerName=HentaiPark R3.6.1 (local build) v{#AppVersion}
+AppVerName=HentaiPark R3.6.2 (local build) v{#AppVersion}
 AppPublisher=HentaiPark Contributors
 AppPublisherURL=https://github.com/twobirdsfly/Hentai-Park
 AppSupportURL=https://github.com/twobirdsfly/Hentai-Park/issues
